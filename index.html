@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crownx</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }body {
+  font-family: 'Cinzel', serif;
+  background: radial-gradient(circle at top, #0a0a0f, #000000 70%);
+  color: #e6e6e6;
+  overflow-x: hidden;
+}
+
+/* PRIMEIRA TELA - CLIQUE PARA ENTRAR */
+.enter-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  cursor: pointer;
+  text-align: center;
+}
+
+.enter-text {
+  font-family: 'UnifrakturCook', cursive;
+  font-size: 2rem;
+  letter-spacing: 6px;
+  opacity: 0.8;
+  animation: pulse 1.6s infinite;
+}
+
+/* INTRO COM LOGO (DEPOIS DO CLIQUE) */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-logo {
+  font-family: 'UnifrakturCook', cursive;
+  font-size: 5rem;
+  letter-spacing: 10px;
+  color: #fff;
+  text-shadow: 0 0 20px #ffffff33, 0 0 80px #ffffff22;
+  transform: scale(0.7);
+  opacity: 0;
+}
+
+.show-intro {
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+.animate-logo {
+  animation: reveal 2.2s ease forwards;
+}
+
+@keyframes reveal {
+  0% { opacity:0; transform:scale(0.6); filter:blur(12px);} 
+  100% { opacity:1; transform:scale(1); filter:blur(0);} 
+}
+
+@keyframes pulse {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+header {
+  padding: 30px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #1a1a1a;
+}
+
+.logo {
+  font-family:'UnifrakturCook', cursive;
+  font-size:1.8rem;
+  letter-spacing:2px;
+}
+
+.join-btn {
+  background: linear-gradient(135deg, #5865F2, #404eed);
+  border:none;
+  padding:12px 22px;
+  border-radius:8px;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 15px #5865F255;
+}
+
+.join-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 0 25px #5865F2aa;
+}
+
+.hero {
+  min-height:90vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.server-img {
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #2a2a2a;
+  box-shadow:0 0 40px #000, 0 0 80px #5865F244;
+  margin-bottom:25px;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0);} 
+  50% { transform:translateY(-12px);} 
+}
+
+.title {
+  font-family:'UnifrakturCook', cursive;
+  font-size:3rem;
+  margin-bottom:15px;
+}
+
+.subtitle {
+  max-width:600px;
+  opacity:0.85;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:25px;
+  padding:60px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.card {
+  background: linear-gradient(145deg,#0f0f14,#050507);
+  border:1px solid #1c1c24;
+  border-radius:16px;
+  padding:30px;
+  transition:0.4s;
+}
+
+.card:hover {
+  transform:translateY(-6px) scale(1.02);
+  border-color:#5865F2;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  border-top:1px solid #1a1a1a;
+  opacity:0.6;
+  font-size:0.9rem;
+}
+
+@media (max-width:768px) {
+  .intro-logo { font-size:2.5rem; }
+  .title { font-size:2rem; }
+  .server-img { width:140px; height:140px; }
+  .enter-text { font-size:1.4rem; }
+}
+
+  </style>
+</head>
+<body>  <!-- TELA 1: APENAS CLIQUE PARA ENTRAR -->  <div class="enter-screen" id="enterScreen" onclick="startExperience()">
+    <div class="enter-text">CLIQUE PARA ENTRAR</div>
+  </div>  <!-- TELA 2: INTRO COM SOM E LOGO -->  <div class="intro" id="intro">
+    <div class="intro-logo" id="introLogo">CROWNX</div>
+  </div>  <audio id="introSound" preload="auto">
+    <source src="fatality.mp3" type="audio/mpeg">
+  </audio>  <header>
+    <div class="logo">CROWNX</div>
+    <button class="join-btn" onclick="joinDiscord()">Entrar no Discord</button>
+  </header>  <section class="hero">
+    <img src="server-icon.png" alt="Crownx" class="server-img" /><h1 class="title">Faça parte da Crownx</h1>
+<p class="subtitle">
+  Aqui na Crownx, você é livre pra ser quem é
+</p>
+
+<button class="join-btn" onclick="joinDiscord()">Entrar Agora</button>
+
+  </section>  <section class="cards">
+    <div class="card">
+      <h3>Comunidade</h3>
+      <p>Chat ativo, você não será ignorado</p>
+    </div><div class="card">
+  <h3> Calls</h3>
+  <p>Canais exclusivos focados em calls</p>
+</div>
+
+<div class="card">
+  <h3> Jogos</h3>
+  <p>Canais exclusivos para você jogar.</p>
+</div>
+
+<div class="card">
+  <h3> Eventos</h3>
+  <p>Eventos especiais no servidor</p>
+</div>
+
+  </section>  <footer>
+    © • Crownx • 
+  </footer>  <script>
+    const enterScreen = document.getElementById("enterScreen");
+    const intro = document.getElementById("intro");
+    const logo = document.getElementById("introLogo");
+    const sound = document.getElementById("introSound");
+
+    function startExperience() {
+      // Remove tela de clique
+      enterScreen.style.opacity = "0";
+      setTimeout(() => {
+        enterScreen.style.display = "none";
+      }, 500);
+
+      // Mostra intro com logo
+      intro.classList.add("show-intro");
+      logo.classList.add("animate-logo");
+
+      // Toca o som sincronizado (agora não é bloqueado)
+      sound.volume = 1;
+      sound.currentTime = 0;
+      sound.play();
+
+      // Esconde a intro depois da animação
+      setTimeout(() => {
+        intro.style.transition = "opacity 1.2s ease";
+        intro.style.opacity = "0";
+        setTimeout(() => {
+          intro.style.display = "none";
+        }, 1200);
+      }, 3000);
+    }
+
+    function joinDiscord() {
+      window.open("https://discord.gg/k9HUPapFF" );
+    }
+  </script></body>
+</html>
